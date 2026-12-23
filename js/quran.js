@@ -144,6 +144,7 @@ const Q = (() => {
     U.sheet(`<h3>سورة ${U.esc(name(s))} — الآية ${U.ar(a)}</h3>
       <button class="sheet-item" data-act="play"><svg class="icon"><use href="#i-play"/></svg> استمع لهذه الآية</button>
       <button class="sheet-item" data-act="tafsir"><svg class="icon"><use href="#i-scroll"/></svg> التفسير</button>
+      <button class="sheet-item" data-act="en"><svg class="icon"><use href="#i-scroll"/></svg> الترجمة الإنجليزية</button>
       <button class="sheet-item" data-act="mark"><svg class="icon"><use href="#i-mark"/></svg> ${marked ? 'إزالة العلامة' : 'حفظ علامة'}</button>
       <button class="sheet-item" data-act="copy"><svg class="icon"><use href="#i-copy"/></svg> نسخ الآية</button>
       <button class="sheet-item" data-act="share"><svg class="icon"><use href="#i-share"/></svg> مشاركة</button>
@@ -154,6 +155,7 @@ const Q = (() => {
       U.closeSheet();
       if (act === 'play') Media.playAyah(s, a);
       if (act === 'tafsir') showTafsir(s, a);
+      if (act === 'en') showTranslation(s, a);
       if (act === 'mark') { const on = S.toggleBookmark(s, a); U.toast(on ? 'اتحفظت العلامة' : 'اتشالت العلامة'); }
       if (act === 'copy') { const d = await surah(s); U.copy(ayahText(d, a)); }
       if (act === 'share') { const d = await surah(s); U.share(`سورة ${name(s)} — الآية ${a}`, `${ayahText(d, a)}\n\n[سورة ${name(s)}: ${a}]`); }
@@ -179,6 +181,25 @@ const Q = (() => {
     TAfsirCache[key] = txt;
     return txt;
   }
+  const TR_CACHE = {};
+  async function showTranslation(s, a) {
+    const key = s + ':' + a;
+    U.sheet(`<h3>${U.esc(name(s))}: ${U.ar(a)} — الترجمة الإنجليزية</h3><div id="tr"><div class="spinner"></div></div>`);
+    try {
+      let txt = TR_CACHE[key];
+      if (!txt) {
+        const r = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/en.sahih`);
+        const j = await r.json();
+        txt = (j.data && j.data.text) || '';
+        TR_CACHE[key] = txt;
+      }
+      U.$('#tr').innerHTML = `<div class="tafsir" style="margin:0;direction:ltr;text-align:left;font-family:Cairo,sans-serif;font-size:15px;line-height:1.9">${U.esc(txt)}</div>
+        <p class="small muted" style="margin:10px 4px 0">Saheeh International — عبر alquran.cloud</p>`;
+    } catch (e) {
+      U.$('#tr').innerHTML = `<div class="note warn">الترجمة محتاجة إنترنت.</div>`;
+    }
+  }
+
   function showTafsirPicker(s) {
     U.sheet(`<h3>تفسير سورة ${U.esc(name(s))}</h3><p class="small muted" style="margin:0 6px 10px">يُفتح تفسير الآية اللي تختارها من القائمة.</p>
       ${TAFSIRS.map(t => `<button class="sheet-item" data-t="${t.id}"><svg class="icon"><use href="#i-scroll"/></svg> ${t.name}</button>`).join('')}`);
