@@ -38,7 +38,11 @@ const U = (() => {
   function cd(nx) {
     const m = Math.max(0, Math.round(nx.inMin));
     const h = Math.floor(m / 60), r = m % 60;
-    const t = h >= 1 ? `${ar(h)} ساعة${h === 2 ? 'ين' : h > 2 ? 'ات' : ''}${r ? ' و' + ar(r) + ' دقيقة' : ''}` : `${ar(m)} دقيقة`;
+    let t;
+    if (h >= 1) {
+      const hw = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${ar(h)} ساعات`;
+      t = hw + (r ? ` و${ar(r)} دقيقة` : '');
+    } else t = `${ar(m)} دقيقة`;
     return `باقي ${t}${nx.tomorrow ? ' (بكرة)' : ''}`;
   }
 
