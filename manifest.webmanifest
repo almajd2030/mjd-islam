@@ -1,0 +1,19 @@
+{
+  "name": "الإسلام مع محمود أبو المجد",
+  "short_name": "الإسلام",
+  "description": "القرآن الكريم كاملًا مع التفسير والتلاوات ومواقيت الصلاة والقبلة والأذكار والأحاديث والإذاعات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ec",
+  "theme_color": "#0f3d2e",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
