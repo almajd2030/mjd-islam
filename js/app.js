@@ -218,9 +218,12 @@ const App = (() => {
       ['#/', 'i-book', 'المصحف'],
     ];
     U.$('#view').innerHTML = `<div class="fade-in">
-      <div class="hero" style="padding:18px 16px">
-        <div style="font-size:19px;font-weight:700">الإسلام مع محمود أبو المجد</div>
-        <div class="small" style="opacity:.85;margin-top:4px">قرآن كامل · تلاوات · صلاة · أذكار · أحاديث · إذاعات</div>
+      <div class="welcome">
+        <img src="assets/img/poster.jpg" alt="الإسلام مع محمود أبو المجد">
+        <div class="ov"></div>
+        <div class="txt">
+          <div class="t2">قرآن كامل · تلاوات · صلاة · أذكار · أحاديث · إذاعات</div>
+        </div>
       </div>
       <div class="grid2" style="margin-top:14px">${tiles.map(t => `<a class="tile" href="${t[0]}"><svg class="icon"><use href="#${t[1]}"/></svg>${t[2]}</a>`).join('')}</div>
       <div class="sec-title">عن التطبيق</div>
@@ -462,6 +465,17 @@ const App = (() => {
     }, 30000);
   }
 
+  let splashShownAt = Date.now();
+  function splashDone() {
+    const el = document.getElementById('splash');
+    if (!el || el.classList.contains('hide')) return;
+    const wait = Math.max(0, 1500 - (Date.now() - splashShownAt));
+    setTimeout(() => {
+      el.classList.add('hide');
+      setTimeout(() => el.remove(), 600);
+    }, wait);
+  }
+
   async function boot() {
     applyTheme(); applyFont();
     Media.bind();
@@ -478,6 +492,7 @@ const App = (() => {
     document.getElementById('sheet-bg').onclick = U.closeSheet;
     await Media.loadReciters().catch(() => {});
     await route();
+    splashDone();
     adhanWatch();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});

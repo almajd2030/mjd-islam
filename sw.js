@@ -1,5 +1,5 @@
 /* Service Worker — أوفلاين */
-const V = 'islam-v1';
+const V = 'islam-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/util.js', 'js/store.js', 'js/prayer.js',
   'js/quran.js', 'js/adhkar.js', 'js/hadith.js', 'js/media.js', 'js/app.js',
@@ -8,6 +8,7 @@ const SHELL = [
   'assets/fonts/amiri-quran.woff2', 'assets/fonts/naskh-400.woff2',
   'assets/fonts/cairo-400.woff2', 'assets/fonts/cairo-600.woff2',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
+  'assets/img/splash.jpg', 'assets/img/poster.jpg',
 ];
 const AUDIO_HOSTS = ['cdn.mp3quran.net', 'everyayah.com', 'backup.qurango.net', 'qurango.net', 'server6.mp3quran.net', 'server8.mp3quran.net', 'server11.mp3quran.net', 'server12.mp3quran.net', 'server13.mp3quran.net', 'server16.mp3quran.net'];
 

@@ -284,3 +284,52 @@ input[type=range]{width:130px;accent-color:var(--gold-2)}
   :root{--quran-size:32px}
   .cats{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ---------- شاشة البداية ---------- */
+#splash{
+  position:fixed;inset:0;z-index:9999;background:#0a1622;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom));
+  transition:opacity .45s ease, visibility .45s ease;
+}
+#splash::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 42%,rgba(201,162,39,.16),transparent 62%);
+}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .sp-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:blur(26px) brightness(.5) saturate(1.15);transform:scale(1.15);
+}
+#splash .sp-veil{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 44%,rgba(10,22,34,.10) 0%,rgba(10,22,34,.55) 55%,rgba(10,22,34,.9) 100%);
+}
+#splash .sp-inner{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#splash .sp-main{
+  max-width:100%;max-height:calc(100% - 46px);width:auto;height:auto;
+  object-fit:contain;display:block;border-radius:10px;
+  box-shadow:0 14px 44px rgba(0,0,0,.55);
+  animation:spIn .5s ease both;
+}
+@keyframes spIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#splash .sp-load{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:110px;height:3px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;
+}
+#splash .sp-load i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9822a,#e6c866);animation:spBar 1.5s ease forwards}
+@keyframes spBar{to{width:100%}}
+
+/* ---------- بانر الترحيب ---------- */
+.welcome{
+  position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;
+  box-shadow:0 8px 26px rgba(10,22,34,.28);background:#0a1622;
+}
+.welcome img{display:block;width:100%;height:225px;object-fit:cover;object-position:50% 14%}
+.welcome .ov{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,22,34,.05) 0%,rgba(10,22,34,.20) 55%,rgba(10,22,34,.88) 100%);
+}
+.welcome .txt{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff}
+.welcome .txt .t1{font-family:'Naskh',serif;font-size:19px;font-weight:700}
+.welcome .txt .t2{font-size:11.5px;opacity:.85;margin-top:2px}
