@@ -20,6 +20,7 @@ const App = (() => {
     const back = document.getElementById('btn-back');
     const tab = document.getElementById('tabbar');
     window.scrollTo(0, 0);
+    U.closeSheet();
     window.__readScroll && window.removeEventListener('scroll', window.__readScroll);
     window.__homeTick && clearInterval(window.__homeTick);
 
