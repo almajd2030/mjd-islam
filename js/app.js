@@ -70,6 +70,42 @@ const App = (() => {
   }
 
   /* ---------- الصلاة ---------- */
+  const CITIES = [
+    ['طنطا', 30.7885, 31.0019], ['القاهرة', 30.0444, 31.2357], ['الجيزة', 30.0131, 31.2089],
+    ['الإسكندرية', 31.2001, 29.9187], ['المنصورة', 31.0409, 31.3785], ['الزقازيق', 30.5877, 31.502],
+    ['بنها', 30.4667, 31.1833], ['كفر الشيخ', 31.1107, 30.9388], ['دمنهور', 31.0341, 30.4682],
+    ['شبين الكوم', 30.5556, 31.0094], ['دمياط', 31.4165, 31.8133], ['بورسعيد', 31.2653, 32.3019],
+    ['الإسماعيلية', 30.5965, 32.2715], ['السويس', 29.9668, 32.5498], ['الفيوم', 29.3084, 30.8428],
+    ['بني سويف', 29.0661, 31.0994], ['المنيا', 28.1099, 30.7503], ['أسيوط', 27.1809, 31.1837],
+    ['سوهاج', 26.5591, 31.6957], ['قنا', 26.1551, 32.7160], ['الأقصر', 25.6872, 32.6396],
+    ['أسوان', 24.0889, 32.8998], ['الغردقة', 27.2579, 33.8116], ['شرم الشيخ', 27.9158, 34.3300],
+    ['مرسى مطروح', 31.3543, 27.2373], ['مكة المكرمة', 21.4225, 39.8262], ['المدينة المنورة', 24.4672, 39.6111],
+    ['الرياض', 24.7136, 46.6753], ['جدة', 21.4858, 39.1925], ['الدوحة', 25.2854, 51.5310],
+    ['دبي', 25.2048, 55.2708], ['الكويت', 29.3759, 47.9774], ['المنامة', 26.2285, 50.5860],
+    ['مسقط', 23.5880, 58.3829], ['عمّان', 31.9454, 35.9284], ['بيروت', 33.8938, 35.5018],
+    ['بغداد', 33.3152, 44.3661], ['الخرطوم', 15.5007, 32.5599], ['طرابلس', 32.8872, 13.1913],
+    ['تونس', 36.8065, 10.1815], ['الجزائر', 36.7538, 3.0588], ['الرباط', 34.0209, -6.8416],
+    ['إستانبول', 41.0082, 28.9784], ['لندن', 51.5074, -0.1278], ['باريس', 48.8566, 2.3522],
+    ['برلين', 52.5200, 13.4050], ['نيويورك', 40.7128, -74.0060],
+  ];
+
+  function pickCity() {
+    U.sheet(`<h3>اختار المدينة</h3>
+      <button class="sheet-item" data-gps="1"><svg class="icon"><use href="#i-compass"/></svg> استخدم موقعي الحالي (GPS)</button>
+      ${CITIES.map((c, i) => `<button class="sheet-item" data-city="${i}">
+        <svg class="icon"><use href="#i-${c[0] === (S.get().loc.name || '') ? 'check' : 'clock'}"/></svg> ${c[0]}</button>`).join('')}`);
+    U.$('#sheet-body').onclick = e => {
+      const g = e.target.closest('[data-gps]'), c = e.target.closest('[data-city]');
+      if (g) { U.closeSheet(); locate(); return; }
+      if (c) {
+        const city = CITIES[+c.dataset.city];
+        S.set({ loc: { lat: city[1], lon: city[2], name: city[0] }, locSet: true });
+        U.closeSheet(); U.toast('اتحدّد: ' + city[0]); prayerView();
+      }
+    };
+  }
+
+
   async function prayerView(showQibla) {
     const st = S.get();
     const now = new Date();
@@ -92,7 +128,7 @@ const App = (() => {
         <div class="small" style="opacity:.75;margin-top:6px">${U.esc(st.loc.name || 'موقعك')} · ${U.esc(t.method)}</div>
       </div>
       <div class="row" style="gap:8px;margin:12px 0">
-        <button class="btn ghost" id="btn-gps" style="flex:1"><svg class="icon" style="width:16px"><use href="#i-compass"/></svg> حدّد موقعي</button>
+        <button class="btn ghost" id="btn-gps" style="flex:1"><svg class="icon" style="width:16px"><use href="#i-compass"/></svg> الموقع / المدينة</button>
         <button class="btn ghost" id="btn-method" style="flex:1"><svg class="icon" style="width:16px"><use href="#i-gear"/></svg> طريقة الحساب</button>
       </div>
       <div class="ptimes">${rows}</div>
@@ -116,7 +152,7 @@ const App = (() => {
       el.textContent = U.cd(n2);
     }, 20000);
     window.__homeTick = tick;
-    U.$('#btn-gps').onclick = () => locate();
+    U.$('#btn-gps').onclick = () => pickCity();
     U.$('#btn-method').onclick = () => {
       U.sheet(`<h3>طريقة حساب المواقيت</h3>${Prayer.METHODS.map(m => `<button class="sheet-item" data-m="${m.id}">
         <svg class="icon"><use href="#i-${m.id === S.get().method ? 'check' : 'clock'}"/></svg> ${m.name}</button>`).join('')}`);
@@ -241,7 +277,7 @@ const App = (() => {
     U.$('#s-font').oninput = e => { S.set({ font: +e.target.value }); applyFont(); };
     U.$('#s-method').onchange = e => { S.set({ method: +e.target.value }); U.toast('اتغيّرت طريقة الحساب'); };
     U.$('#s-tafsir').onchange = e => S.set({ tafsir: +e.target.value });
-    U.$('#s-loc').onclick = () => { location.hash = '#/prayer'; setTimeout(locate, 300); };
+    U.$('#s-loc').onclick = () => { location.hash = '#/prayer'; setTimeout(pickCity, 300); };
     const sw = U.$('#s-adhan');
     sw.onclick = async () => {
       const on = !S.get().adhan;
@@ -283,7 +319,8 @@ const App = (() => {
       <div class="note" style="margin-top:14px">
         <b>بصراحة:</b> التسميع هنا بيعتمد على محرّك التعرف على الكلام المجاني الموجود في المتصفح/الجهاز (Chrome على أندرويد بيدعم العربية). دقته مش دقة نموذج تجويد متخصص، وبيتأثر بالضوضاء وبطريقة النطق. اللي بيطلع منه: مقارنة كلمة بكلمة ونسبة تطابق. ده مش بديل عن سماع شيخ.
       </div>
-      ${SR ? '' : `<div class="note warn" style="margin-top:10px">المتصفح أو الجهاز ده مش بيدعم التعرف على الكلام. جرّب من Chrome على أندرويد، أو استخدم «وضع التسجيل» اللي بيسجّل صوتك ويعيده لك للمراجعة.</div>`}
+      ${SR ? '' : `<div class="note warn" style="margin-top:10px">المتصفح أو الجهاز ده مش بيدعم التعرف على الكلام. جرّب من Chrome على أندرويد، أو استخدم «وضع التسجيل» اللي بيسجّل صوتك ويعيده لك للمراجعة.
+        ${inApp() ? `<div style="margin-top:10px"><button class="btn" id="t-chrome" style="width:100%">افتح التسميع في Chrome</button></div>` : ''}</div>`}
     </div>`;
     const build = async () => {
       const sn = +U.$('#t-surah').value, from = +U.$('#t-ayah').value, cnt = Math.min(10, Math.max(1, +U.$('#t-count').value));
@@ -310,6 +347,11 @@ const App = (() => {
       U.$('#t-mic2').onclick = () => { Media.playAyah(ayahs[0].n ? sn : sn, ayahs[0].n); };
       if (SR) U.$('#t-rec').onclick = () => startRec(SR, text);
       S.setLastRead({ s: sn, a: from, ts: Date.now() });
+    };
+    const chromeBtn = U.$('#t-chrome');
+    if (chromeBtn) chromeBtn.onclick = () => {
+      const base = location.href.split('#')[0];
+      location.href = base + '?ext=chrome#/tasmee3/' + (+U.$('#t-surah').value) + '/' + (+U.$('#t-ayah').value);
     };
     U.$('#t-surah').onchange = build;
     U.$('#t-ayah').onchange = build;
@@ -349,6 +391,8 @@ const App = (() => {
     };
     try { rec.start(); } catch (e) { recRunning = false; }
   }
+
+  function inApp() { return /;\s*wv\b/.test(navigator.userAgent) || /MJDIslamApp/.test(navigator.userAgent); }
 
   function lcs(a, b) {
     const n = a.length, m = b.length;
