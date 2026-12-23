@@ -107,7 +107,7 @@ const Prayer = (() => {
     let h = Math.floor(min / 60) % 24, m = Math.round(min % 60);
     const pm = h >= 12;
     let h12 = h % 12; if (h12 === 0) h12 = 12;
-    return `${U.ar(h12)}:${U.ar(String(m).padStart(2, '0'))} ${pm ? 'م' : 'ص'}`;
+    return `${h12}:${String(m).padStart(2, '0')} ${pm ? 'م' : 'ص'}`;
   }
 
   /* القبلة */

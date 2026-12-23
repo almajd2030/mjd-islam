@@ -87,7 +87,7 @@ const App = (() => {
         <div class="small" style="opacity:.85">${U.hijri(now)} · ${U.weekday(now)}</div>
         <div class="nm">${nx.name}</div>
         <div class="tm">${Prayer.fmt(nx.at)}</div>
-        <div class="cd" id="cd">باقي ${U.ar(Math.max(0, Math.round(nx.inMin)))} دقيقة${nx.tomorrow ? ' (بكرة)' : ''}</div>
+        <div class="cd" id="cd">${U.cd(nx)}</div>
         <div class="small" style="opacity:.75;margin-top:6px">${U.esc(st.loc.name || 'موقعك')} · ${U.esc(t.method)}</div>
       </div>
       <div class="row" style="gap:8px;margin:12px 0">
@@ -112,7 +112,7 @@ const App = (() => {
       const el = U.$('#cd'); if (!el) return clearInterval(tick);
       const tt = Prayer.times(new Date(), S.get().loc, S.get().method);
       const n2 = Prayer.next(tt);
-      el.textContent = `باقي ${U.ar(Math.max(0, Math.round(n2.inMin)))} دقيقة${n2.tomorrow ? ' (بكرة)' : ''}`;
+      el.textContent = U.cd(n2);
     }, 20000);
     window.__homeTick = tick;
     U.$('#btn-gps').onclick = () => locate();

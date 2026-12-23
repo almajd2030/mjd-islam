@@ -35,6 +35,13 @@ const U = (() => {
   const WEEK = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   const weekday = d => WEEK[d.getDay()];
 
+  function cd(nx) {
+    const m = Math.max(0, Math.round(nx.inMin));
+    const h = Math.floor(m / 60), r = m % 60;
+    const t = h >= 1 ? `${ar(h)} ساعة${h === 2 ? 'ين' : h > 2 ? 'ات' : ''}${r ? ' و' + ar(r) + ' دقيقة' : ''}` : `${ar(m)} دقيقة`;
+    return `باقي ${t}${nx.tomorrow ? ' (بكرة)' : ''}`;
+  }
+
   function toast(msg, ms) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -94,5 +101,5 @@ const U = (() => {
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
-  return { ar, esc, pad, hhmm, norm, words, hijri, greg, weekday, toast, sheet, closeSheet, copy, share, getJSON, el, bytes, timeAgo, $, $$ };
+  return { ar, esc, pad, hhmm, cd, norm, words, hijri, greg, weekday, toast, sheet, closeSheet, copy, share, getJSON, el, bytes, timeAgo, $, $$ };
 })();

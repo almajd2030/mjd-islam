@@ -43,7 +43,7 @@ const Q = (() => {
       <div class="hero">
         <div class="h-top"><span class="h-date">${U.hijri(now)}</span><span>${U.weekday(now)} ${U.greg(now)}</span></div>
         ${nx ? `<div class="h-next"><span class="nm">${nx.name}</span><span class="tm">${Prayer.fmt(nx.at)}</span></div>
-        <div class="h-cd">باقي ${U.ar(Math.max(0, Math.round(nx.inMin)))} دقيقة ${nx.tomorrow ? '(بكرة)' : ''} · ${U.esc(st.loc.name || '')}</div>` : ''}
+        <div class="h-cd">${U.cd(nx)} · ${U.esc(st.loc.name || '')}</div>` : ''}
         <div class="h-actions">
           <button class="btn gold" id="go-read"><svg class="icon" style="width:18px"><use href="#i-book"/></svg> اقرأ</button>
           <button class="btn" id="go-listen"><svg class="icon" style="width:18px"><use href="#i-play"/></svg> استمع</button>
@@ -54,7 +54,7 @@ const Q = (() => {
       <a class="surah-item" href="#/s/${s.n}">
         <div class="num">${U.ar(s.n)}</div>
         <div class="grow"><div class="nm">${U.esc(s.name)}</div><div class="mt">${s.type} · ${U.ar(s.count)} آية</div></div>
-        <div class="badge">${U.ar(s.n)}</div>
+        <svg class="icon" style="width:18px;color:var(--muted)"><use href="#i-fwd"/></svg>
       </a>`).join('');
     U.$('#view').innerHTML = `<div class="fade-in">${hero}${cont}
       <div class="search"><svg class="icon"><use href="#i-search"/></svg><input id="q-search" placeholder="ابحث في القرآن الكريم" autocomplete="off"></div>
@@ -72,7 +72,7 @@ const Q = (() => {
       try {
         const tt = Prayer.times(new Date(), S.get().loc, S.get().method);
         const n2 = Prayer.next(tt);
-        c.textContent = `باقي ${U.ar(Math.max(0, Math.round(n2.inMin)))} دقيقة${n2.tomorrow ? ' (بكرة)' : ''} · ${S.get().loc.name || ''}`;
+        c.textContent = `${U.cd(n2)} · ${S.get().loc.name || ''}`;
       } catch (e) {}
     }, 30000);
   }
